@@ -1,5 +1,5 @@
 import SwiftUI
-import ConvCore
+import MutatisCore
 
 /// 底部操作区：先选一个格式 →「应用到所选/全部」→ 每个文件各自转换。
 /// 官方 Liquid Glass 容器，内部全是系统控件。

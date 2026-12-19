@@ -1,5 +1,5 @@
 import SwiftUI
-import ConvCore
+import MutatisCore
 
 /// 原生 Inspector：选中文件的真实元数据 + 输出信息 + 结果操作。
 /// 只用 LabeledContent / Button / ScrollView，不画卡片。

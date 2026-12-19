@@ -1,31 +1,33 @@
 {
-  "fill" : {
-    "solid" : "srgb:0.008,0.024,0.086,1.0"
+  "fill": {
+    "solid": "srgb:0.973,0.969,0.961,1.0"
   },
-  "groups" : [
+  "groups": [
     {
-      "name" : "Artwork",
-      "lighting" : "individual",
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.25
+      "name": "Artwork",
+      "lighting": "individual",
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0
       },
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.55
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.18
       },
-      "layers" : [
+      "layers": [
         {
-          "name" : "Artwork",
-          "image-name" : "Artwork.png",
-          "glass" : true
+          "name": "Artwork",
+          "image-name": "Artwork.png",
+          "glass": false
         }
       ]
     }
   ],
-  "supported-platforms" : {
-    "circles" : [ "watchOS" ],
-    "squares" : "shared"
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
   }
 }

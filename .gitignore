@@ -11,3 +11,8 @@ xcuserdata/
 
 # 本地临时
 *.log
+
+# SwiftPM / Xcode local metadata
+.swiftpm/
+*.xcresult
+*.profraw

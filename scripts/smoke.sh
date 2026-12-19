@@ -3,13 +3,13 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-BIN="out/Conv.app/Contents/MacOS/Conv"
+BIN="out/Mutatis.app/Contents/MacOS/Mutatis"
 if [ ! -x "$BIN" ]; then
   echo "先跑 scripts/build.sh" >&2
   exit 1
 fi
 
-WORK="$(mktemp -d "${TMPDIR:-/private/tmp}/convsmokeXXXXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/private/tmp}/mutatissmokeXXXXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
 PASS=0

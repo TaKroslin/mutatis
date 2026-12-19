@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ConvCore
+import MutatisCore
 
 /// 转换队列：原生 List + 多选 + 拖拽排序 + Delete 删除 + 右键菜单。
 /// 每行同时用图标和文字表达状态，不依赖颜色。

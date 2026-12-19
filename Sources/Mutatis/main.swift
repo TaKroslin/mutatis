@@ -5,4 +5,4 @@ if let invocation = CLIMode.parse(CommandLine.arguments) {
     exit(CLIMode.run(invocation) ? 0 : 1)
 }
 
-ConvApp.main()
+MutatisApp.main()

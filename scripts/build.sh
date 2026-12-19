@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP_NAME="Conv"
+APP_NAME="Mutatis"
 BUNDLE="out/${APP_NAME}.app"
-VERSION="1.0"
+VERSION="1.3.0"
 
 echo "==> 编译（release）"
 swift build -c release

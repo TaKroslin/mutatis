@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 import AppKit
 import UniformTypeIdentifiers
-import ConvCore
+import MutatisCore
 
 /// 输出位置策略
 public enum OutputMode: String, CaseIterable, Identifiable, Sendable {
@@ -60,13 +60,13 @@ final class AppModel: ObservableObject {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
-        static let target = "conv.lastTarget"
-        static let quality = "conv.quality"
-        static let dpi = "conv.dpi"
-        static let ocr = "conv.ocrLanguages"
-        static let outputMode = "conv.outputMode"
-        static let outputDirectory = "conv.outputDirectory"
-        static let maxEdge = "conv.maxEdge"
+        static let target = "mutatis.lastTarget"
+        static let quality = "mutatis.quality"
+        static let dpi = "mutatis.dpi"
+        static let ocr = "mutatis.ocrLanguages"
+        static let outputMode = "mutatis.outputMode"
+        static let outputDirectory = "mutatis.outputDirectory"
+        static let maxEdge = "mutatis.maxEdge"
     }
 
     init() {
@@ -87,7 +87,9 @@ final class AppModel: ObservableObject {
             options.outputDirectory = URL(fileURLWithPath: path, isDirectory: true)
         }
         if defaults.object(forKey: Keys.quality) != nil {
-            options.imageQuality = defaults.double(forKey: Keys.quality)
+            // 存的是 30…100 的百分数（早期版本也兼容 0.3…1.0）。
+            let raw = defaults.double(forKey: Keys.quality)
+            options.imageQuality = raw > 1 ? min(max(raw / 100, 0.05), 1) : min(max(raw, 0.05), 1)
         }
         if defaults.object(forKey: Keys.dpi) != nil {
             options.pdfDPI = defaults.integer(forKey: Keys.dpi)

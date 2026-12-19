@@ -1,10 +1,10 @@
 import Foundation
-import ConvCore
+import MutatisCore
 
 /// 无头模式，供构建期烟雾测试与自动化使用：
-///   Conv --convert <file...> --to <ext> [--out <dir>]
-///   Conv --targets <file...>          打印可选目标格式
-///   Conv --version
+///   Mutatis --convert <file...> --to <ext> [--out <dir>]
+///   Mutatis --targets <file...>          打印可选目标格式
+///   Mutatis --version
 enum CLIMode {
 
     struct Invocation {
@@ -21,16 +21,17 @@ enum CLIMode {
         guard !args.isEmpty else { return nil }
 
         if args.contains("--version") {
-            print("conv 1.0 (ConvCore \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"))")
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.3.0"
+            print("mutatis \(version) (MutatisCore \(version))")
             exit(0)
         }
         if args.contains("--help") || args.contains("-h") {
             print("""
-            Conv — 本地文件格式转换
+            Mutatis — 本地文件格式转换
 
-              Conv --convert <file...> --to <ext> [--out <dir>] [--dpi N] [--quality 0.9]
-              Conv --targets <file...>
-              Conv --list
+              Mutatis --convert <file...> --to <ext> [--out <dir>] [--dpi N] [--quality 0.9]
+              Mutatis --targets <file...>
+              Mutatis --list
             """)
             exit(0)
         }
@@ -123,7 +124,7 @@ enum CLIMode {
                 }
             } catch {
                 let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                FileHandle.standardError.write(Data(("conv: " + message + "\n").utf8))
+                FileHandle.standardError.write(Data(("mutatis: " + message + "\n").utf8))
                 success = false
             }
             semaphore.signal()

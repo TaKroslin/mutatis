@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ConvCore
+import MutatisCore
 
 struct ContentView: View {
     @EnvironmentObject private var model: AppModel
@@ -90,14 +90,14 @@ struct ContentView: View {
         .onAppear {
             AppDelegate.model = model
             let env = ProcessInfo.processInfo.environment
-            if let raw = env["CONV_SNAPSHOT_FILES"], !raw.isEmpty {
+            if let raw = env["MUTATIS_SNAPSHOT_FILES"], !raw.isEmpty {
                 model.add(urls: raw.split(separator: ":").map { URL(fileURLWithPath: String($0)) })
             }
-            if env["CONV_SHOW_INSPECTOR"] != nil {
+            if env["MUTATIS_SHOW_INSPECTOR"] != nil {
                 model.showingInspector = true
                 if let first = model.items.first { model.selection = [first.id] }
             }
-            if env["CONV_TOGGLE_TEST"] != nil {
+            if env["MUTATIS_TOGGLE_TEST"] != nil {
                 var widths: [String: Double] = [:]
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                     widths["before"] = model.windowWidth
@@ -107,7 +107,7 @@ struct ContentView: View {
                         model.toggleInspector()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                             widths["closed"] = model.windowWidth
-                            if let path = env["CONV_TOGGLE_OUT"],
+                            if let path = env["MUTATIS_TOGGLE_OUT"],
                                let data = try? JSONSerialization.data(withJSONObject: widths, options: [.prettyPrinted]) {
                                 try? data.write(to: URL(fileURLWithPath: path))
                             }
@@ -115,15 +115,15 @@ struct ContentView: View {
                     }
                 }
             }
-            if env["CONV_AUTORUN"] != nil {
+            if env["MUTATIS_AUTORUN"] != nil {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    if let name = env["CONV_AUTORUN_TARGET"],
+                    if let name = env["MUTATIS_AUTORUN_TARGET"],
                        let target = Format.from(extension: name) {
                         model.draftTarget = target
                         model.applyDraftTarget()
                     }
                     // 可选：逐文件覆盖格式 "path=ext,path=ext"
-                    if let perFile = env["CONV_AUTORUN_PERFILE"] {
+                    if let perFile = env["MUTATIS_AUTORUN_PERFILE"] {
                         for pair in perFile.split(separator: ",") {
                             let parts = pair.split(separator: "=")
                             guard parts.count == 2, let fmt = Format.from(extension: String(parts[1])) else { continue }
@@ -146,7 +146,7 @@ struct ContentView: View {
                         "error": model.lastError ?? "",
                         "isConverting": model.isConverting,
                     ]
-                    if let path = env["CONV_AUTORUN_OUT"] {
+                    if let path = env["MUTATIS_AUTORUN_OUT"] {
                         let data = try? JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted])
                         try? data?.write(to: URL(fileURLWithPath: path))
                     }
@@ -159,7 +159,12 @@ struct ContentView: View {
         ContentUnavailableView {
             Label("拖入文件开始", systemImage: "doc.badge.plus")
         } description: {
-            Text("图片 · PDF · 文档 · 音视频")
+            VStack(spacing: 6) {
+                Text("图片 · PDF · 文档 · 音视频")
+                Text("拖文件时摇一摇鼠标，或按全局快捷键，唤出转换圆环")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         } actions: {
             Button("选择文件…") {
                 model.chooseFiles()

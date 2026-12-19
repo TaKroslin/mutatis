@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ConvCore
+@testable import MutatisCore
 
 @Suite("格式识别")
 struct FormatTests {
@@ -167,7 +167,7 @@ struct NamingTests {
     @Test("同名冲突自动加序号")
     func collision() throws {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("conv-naming-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("mutatis-naming-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
 

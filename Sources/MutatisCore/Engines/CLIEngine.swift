@@ -9,12 +9,12 @@ public enum OfficeEngine {
         }
         let fileManager = FileManager.default
         let workDir = fileManager.temporaryDirectory
-            .appendingPathComponent("conv-office-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("mutatis-office-\(UUID().uuidString)", isDirectory: true)
         try fileManager.createDirectory(at: workDir, withIntermediateDirectories: true)
         defer { try? fileManager.removeItem(at: workDir) }
 
         // 独立 profile，避免和正在运行的 LibreOffice GUI 抢锁
-        let profile = URL(fileURLWithPath: "/tmp/conv-lo-profile", isDirectory: true)
+        let profile = URL(fileURLWithPath: "/tmp/mutatis-lo-profile", isDirectory: true)
         try? fileManager.createDirectory(at: profile, withIntermediateDirectories: true)
 
         try ProcessRunner.run(soffice, [

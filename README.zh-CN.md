@@ -28,17 +28,19 @@ MUTATIS 选择了另一条路。它是一个 Swift / SwiftUI + AppKit 应用，�
 
 界面文案目前是简体中文。项目原名 Conv；v1.3 是它启用 MUTATIS 新名字与新标志后的第一个公开版本。
 
-## 截图
+## 截图与动图
 
-以下截图均来自实际运行的 MUTATIS 1.3.0（macOS 27，深色外观），使用的是合成示例文件。圆环与暂存架为了清晰起见显示在一块纯色墨绿背景上；不包含任何桌面内容或个人文件。
+以下画面均来自实际运行的 MUTATIS 1.3.0（macOS 27，深色外观），使用的是合成示例文件。圆环与暂存架为了清晰起见显示在一块纯色墨绿背景上；不包含任何桌面内容或个人文件。
+
+### 摇一摇圆环 —— 实机循环动图
+
+![摇一摇圆环动图：分类圈收缩，格式圆球 Q 弹展开，JPEG 被选中，移回 Hub 后分类圈弹回来](docs/screenshots/radial-demo.gif)
+
+*30 fps GIF，录制自运行中的应用（800×829，约 5 秒，循环播放）。第一层（图片 / 文档 / 编辑 / 复制 / 暂存架）向 Hub 收缩；「图片」的目标圆球带弹簧回弹地展开；悬停 JPEG 时它变墨绿；指针移回圆心 Hub 后，分类圈以同样的 Q 弹回弹回来。画面中的光标对应应用演示用的指针轨迹。*
 
 | 主窗口 | 转换结果 |
 |---|---|
 | ![Mutatis 主窗口](docs/screenshots/main-window.png) | ![两个文件已转换为 PDF](docs/screenshots/conversion-result.png) |
-
-| 摇一摇圆环 —— 分类层 | 摇一摇圆环 —— 目标层 |
-|---|---|
-| ![分类玻璃珠](docs/screenshots/radial-categories.png) | ![格式玻璃珠，JPEG 被选中](docs/screenshots/radial-formats.png) |
 
 ![已收集文件的暂存架](docs/screenshots/shelf.png)
 

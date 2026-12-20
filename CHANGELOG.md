@@ -2,6 +2,11 @@
 
 All notable changes to MUTATIS are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Documentation
+- Replaced the two static shake-ring screenshots in both READMEs with `docs/screenshots/radial-demo.gif` — a 30 fps, ~5 s looping screen recording of the real app showing the category ring contracting, the target beads springing out, JPEG being hovered, and the category ring bouncing back on return to the Hub.
+
 ## [1.3.0] — 2026-12-19 — First MUTATIS release
 
 This is the first public release under the **MUTATIS** name (previously Conv). It includes the complete shake-to-convert workflow and editing tools developed since the last public Conv release (v1.1.0).

@@ -28,17 +28,19 @@ MUTATIS takes a different route. It is a Swift/SwiftUI + AppKit app with a delib
 
 The interface strings are currently Simplified Chinese. The app was formerly known as Conv; v1.3 is its first public release under the MUTATIS name and new mark.
 
-## Screenshots
+## Screenshots & animation
 
-All screenshots below were captured from the actual running MUTATIS 1.3.0 build on macOS 27 (dark appearance), using synthetic sample files. The ring and Shelf are shown over a plain matte-green backdrop for clarity; no desktop content or personal files are included.
+All visuals below were captured from the actual running MUTATIS 1.3.0 build on macOS 27 (dark appearance), using synthetic sample files. The ring and Shelf are shown over a plain matte-green backdrop for clarity; no desktop content or personal files are included.
+
+### Shake ring — live loop
+
+![Shake ring animation: the category ring contracts, format beads spring out, JPEG is highlighted, then returning to the Hub bounces the categories back](docs/screenshots/radial-demo.gif)
+
+*30 fps GIF captured from the running app (800×829, ~5 s, loops). The first level (图片 / 文档 / 编辑 / 复制 / 暂存架) contracts; the target beads for 图片 spring out and bounce; JPEG is hovered; moving back to the centre Hub brings the category ring back with the same Q-bounce. The cursor mirrors the app's demo pointer path.*
 
 | Main window | Conversion result |
 |---|---|
 | ![Mutatis main window](docs/screenshots/main-window.png) | ![Two files converted to PDF](docs/screenshots/conversion-result.png) |
-
-| Shake ring — categories (level 1) | Shake ring — formats (level 2) |
-|---|---|
-| ![Category glass beads](docs/screenshots/radial-categories.png) | ![Format glass beads, JPEG hovered](docs/screenshots/radial-formats.png) |
 
 ![Shelf with collected files](docs/screenshots/shelf.png)
 
